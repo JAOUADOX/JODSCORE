@@ -1,0 +1,13 @@
+
+{
+  "name": "JODSCORE",
+  "short_name": "JODSCORE",
+  "description": "منصة النتائج الرياضية المباشرة",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d0b",
+  "theme_color": "#00c878",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl"
+}
