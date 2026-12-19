@@ -1,6 +1,10 @@
 
 const buttons = document.querySelectorAll(".sports button");
+const navItems = document.querySelectorAll(".nav-item");
+
 const title = document.querySelector("main h2");
+const notice = document.querySelector(".notice");
+const matches = document.querySelectorAll(".match");
 
 const sportsNames = [
   "مباريات كرة القدم",
@@ -10,17 +14,22 @@ const sportsNames = [
   "مباريات كرة اليد"
 ];
 
+const pages = {
+  home: "مباريات اليوم",
+  matches: "جميع المباريات",
+  leagues: "البطولات",
+  news: "الأخبار الرياضية",
+  favorites: "المباريات المفضلة"
+};
+
 buttons.forEach((button, index) => {
   button.addEventListener("click", () => {
-    buttons.forEach(item => item.classList.remove("active"));
+    buttons.forEach(b => b.classList.remove("active"));
     button.classList.add("active");
 
     title.textContent = sportsNames[index];
+    notice.textContent = "النتائج المعروضة تجريبية وليست مباشرة.";
 
-    const notice = document.querySelector(".notice");
-    notice.textContent = "البيانات المعروضة تجريبية وليست نتائج مباشرة.";
-
-    const matches = document.querySelectorAll(".match");
     matches.forEach(match => {
       match.style.display = index === 0 ? "flex" : "none";
     });
@@ -31,42 +40,24 @@ buttons.forEach((button, index) => {
   });
 });
 
-console.log("JODSCORE is ready!");
-
-const navItems = document.querySelectorAll(".nav-item");
-const mainTitle = document.querySelector("main h2");
-const notice = document.querySelector(".notice");
-const matchCards = document.querySelectorAll(".match");
-
-const pages = {
-  home: "مباريات اليوم",
-  matches: "جميع المباريات",
-  leagues: "البطولات",
-  news: "الأخبار الرياضية",
-  favorites: "المباريات المفضلة"
-};
-
 navItems.forEach(item => {
   item.addEventListener("click", () => {
-    navItems.forEach(button =>
-      button.classList.remove("active")
-    );
-
+    navItems.forEach(b => b.classList.remove("active"));
     item.classList.add("active");
 
     const page = item.dataset.page;
-    mainTitle.textContent = pages[page];
+    title.textContent = pages[page] || "JODSCORE";
 
     const showMatches = page === "home" || page === "matches";
 
-    matchCards.forEach(match => {
+    matches.forEach(match => {
       match.style.display = showMatches ? "flex" : "none";
     });
 
-    if (showMatches) {
-      notice.textContent = "النتائج الحالية تجريبية وليست مباشرة.";
-    } else {
-      notice.textContent = "هذا القسم قيد التطوير، سنضيف محتواه قريباً.";
-    }
+    notice.textContent = showMatches
+      ? "النتائج الحالية تجريبية وليست مباشرة."
+      : "هذا القسم قيد التطوير، سنضيف محتواه قريباً.";
   });
 });
+
+console.log("JODSCORE is ready!");
