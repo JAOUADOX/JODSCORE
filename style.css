@@ -116,3 +116,40 @@ footer {
     margin: auto;
   }
 }
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #101a15;
+  border-top: 1px solid #00c878;
+  padding: 10px 3px;
+  z-index: 1000;
+}
+
+.nav-item {
+  background: transparent;
+  border: none;
+  color: #9aaca0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 19px;
+}
+
+.nav-item span {
+  font-size: 10px;
+}
+
+.nav-item.active {
+  color: #00e69a;
+}
+
+body {
+  padding-bottom: 85px;
+}
