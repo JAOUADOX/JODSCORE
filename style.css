@@ -1,0 +1,118 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080d0b;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  padding: 15px;
+}
+
+.header {
+  text-align: center;
+  padding: 25px 10px;
+  background: #101a15;
+  border-radius: 15px;
+  border-bottom: 3px solid #00c878;
+}
+
+.header h1 {
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.header h1 span {
+  color: #00d68f;
+}
+
+.header p {
+  color: #aab8b0;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.sports {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 20px 0;
+}
+
+.sports button {
+  flex-shrink: 0;
+  background: #14221a;
+  color: white;
+  border: 1px solid #263d30;
+  border-radius: 20px;
+  padding: 11px 15px;
+  font-size: 13px;
+}
+
+.sports button.active {
+  background: #00a96b;
+  border-color: #00d68f;
+  color: #06130c;
+  font-weight: bold;
+}
+
+main h2 {
+  color: #00d68f;
+  margin: 15px 0;
+  font-size: 22px;
+}
+
+.notice {
+  color: #f0c674;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.match {
+  background: #111b15;
+  border: 1px solid #263d30;
+  border-radius: 12px;
+  padding: 18px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.match span {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.match strong {
+  color: #00e69a;
+  font-size: 20px;
+  direction: ltr;
+}
+
+.match small {
+  width: 100%;
+  text-align: center;
+  color: #9aaca0;
+  font-size: 11px;
+}
+
+footer {
+  text-align: center;
+  color: #718278;
+  padding: 30px 10px;
+  font-size: 12px;
+}
+
+@media (min-width: 600px) {
+  body {
+    max-width: 750px;
+    margin: auto;
+  }
+}
