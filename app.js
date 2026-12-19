@@ -32,3 +32,41 @@ buttons.forEach((button, index) => {
 });
 
 console.log("JODSCORE is ready!");
+
+const navItems = document.querySelectorAll(".nav-item");
+const mainTitle = document.querySelector("main h2");
+const notice = document.querySelector(".notice");
+const matchCards = document.querySelectorAll(".match");
+
+const pages = {
+  home: "مباريات اليوم",
+  matches: "جميع المباريات",
+  leagues: "البطولات",
+  news: "الأخبار الرياضية",
+  favorites: "المباريات المفضلة"
+};
+
+navItems.forEach(item => {
+  item.addEventListener("click", () => {
+    navItems.forEach(button =>
+      button.classList.remove("active")
+    );
+
+    item.classList.add("active");
+
+    const page = item.dataset.page;
+    mainTitle.textContent = pages[page];
+
+    const showMatches = page === "home" || page === "matches";
+
+    matchCards.forEach(match => {
+      match.style.display = showMatches ? "flex" : "none";
+    });
+
+    if (showMatches) {
+      notice.textContent = "النتائج الحالية تجريبية وليست مباشرة.";
+    } else {
+      notice.textContent = "هذا القسم قيد التطوير، سنضيف محتواه قريباً.";
+    }
+  });
+});
