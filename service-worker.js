@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "jodscore-v1";
+const CACHE_NAME = "jodscore-v2";
 
 const FILES = [
   "./",
